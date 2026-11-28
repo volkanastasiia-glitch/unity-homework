@@ -1,0 +1,190 @@
+// задание 2
+using UnityEngine;
+
+namespace Methods
+{
+    public class Task2_ChargeColor : MonoBehaviour
+    {
+        public Renderer indicator;
+
+        void Start()
+        {
+            int percent = 75;
+
+            indicator.material.color = GetChargeColor(percent);
+
+            Debug.Log("Charge: " + percent + "%");
+        }
+
+        Color GetChargeColor(int percent)
+        {
+            if (percent < 50)
+            {
+                return Color.red;
+            }
+            else if (percent < 100)
+            {
+                return Color.yellow;
+            }
+            else
+            {
+                return Color.green;
+            }
+        }
+    }
+}
+
+//задание 3
+using UnityEngine;
+
+namespace Methods
+{
+    public class Task3_Distance : MonoBehaviour
+    {
+        public Transform user;
+        public Transform target;
+
+        void Start()
+        {
+            float distance = GetDistance(user, target);
+
+            Debug.Log("Distance: " + distance);
+
+            if (distance < 1f)
+            {
+                Debug.Log("Too close!");
+            }
+        }
+
+        float GetDistance(Transform a, Transform b)
+        {
+            return Vector3.Distance(a.position, b.position);
+        }
+    }
+}
+
+// задание 4
+using UnityEngine;
+
+namespace Methods
+{
+    public class Task4_TryCountGold : MonoBehaviour
+    {
+        public GameObject[] coins;
+        public int goldValue = 5;
+
+        void Start()
+        {
+            if (TryCountGold(coins, goldValue, out int count))
+            {
+                Debug.Log("Gold coins: " + count);
+            }
+            else
+            {
+                Debug.Log("No gold coins");
+            }
+        }
+
+        bool TryCountGold(
+            GameObject[] coins,
+            int goldValue,
+            out int count)
+        {
+            count = 0;
+
+            foreach (GameObject coin in coins)
+            {
+                CoinData data = coin.GetComponent<CoinData>();
+
+                if (data != null && data.value >= goldValue)
+                {
+                    count++;
+                }
+            }
+
+            return count > 0;
+        }
+    }
+}
+//второй файлик коиндата
+using UnityEngine;
+
+namespace Methods
+{
+    public class CoinData : MonoBehaviour
+    {
+        public int value = 1;
+    }
+}
+
+//заданик 5 
+using UnityEngine;
+
+namespace Methods
+{
+    public class Task5_SumCost : MonoBehaviour
+    {
+        public int[] lodCosts = { 100, 50, 20 };
+
+        void Start()
+        {
+            int firstSum = SumCost(100, 50, 20);
+            Debug.Log("First sum: " + firstSum);
+
+            int secondSum = SumCost(lodCosts);
+            Debug.Log("Second sum: " + secondSum);
+        }
+
+        int SumCost(params int[] costs)
+        {
+            int sum = 0;
+
+            foreach (int cost in costs)
+            {
+                sum += cost;
+            }
+
+            return sum;
+        }
+    }
+}
+
+//задание 6
+using UnityEngine;
+
+namespace Methods
+{
+    public class Task6_Highlight : MonoBehaviour
+    {
+        public GameObject[] markers;
+
+        void Start()
+        {
+            foreach (GameObject obj in markers)
+            {
+                Highlight(obj);
+            }
+
+            if (markers.Length > 0)
+            {
+                Highlight(markers[0], Color.yellow);
+            }
+        }
+
+        void Highlight(GameObject obj)
+        {
+            Highlight(obj, Color.green);
+        }
+
+        void Highlight(GameObject obj, Color color)
+        {
+            Renderer renderer = obj.GetComponent<Renderer>();
+
+            if (renderer != null)
+            {
+                renderer.material.color = color;
+            }
+        }
+    }
+}
+
