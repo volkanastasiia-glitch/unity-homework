@@ -1,0 +1,175 @@
+// задача 1
+using UnityEngine;
+
+namespace Prefab
+{
+    public class Task1_SpawnMarkers : MonoBehaviour
+    {
+        public GameObject markerPrefab;
+
+        void Start()
+        {
+            for (int i = 0; i < 5; i++)
+            {
+                GameObject marker = Instantiate(
+                    markerPrefab,
+                    new Vector3(i * 2, 0, 0),
+                    Quaternion.identity
+                );
+
+                Debug.Log(marker.name);
+            }
+        }
+    }
+}
+
+// задача 2
+using UnityEngine;
+
+namespace Prefab
+{
+    public class Task2_SpawnRandom : MonoBehaviour
+    {
+        public GameObject coinPrefab;
+        int count = 10;
+
+        void Start()
+        {
+            for (int i = 0; i < count; i++)
+            {
+                Vector3 position = new Vector3(
+                    Random.Range(-5f, 5f),
+                    1f,
+                    Random.Range(-5f, 5f)
+                );
+
+                Instantiate(coinPrefab, position, Quaternion.identity);
+            }
+
+            Debug.Log("Created coins: " + count);
+        }
+    }
+}
+
+
+
+
+// задача 3 
+
+using UnityEngine;
+
+namespace Prefab
+{
+    public class Task3_FallingCoins : MonoBehaviour
+    {
+        public GameObject coinPrefab;
+
+        void Start()
+        {
+            for (int i = 0; i < 5; i++)
+            {
+                Instantiate(
+                    coinPrefab,
+                    new Vector3(i * 2, 5, 0),
+                    Quaternion.identity
+                );
+            }
+        }
+    }
+}
+
+// задача 4
+
+using UnityEngine;
+
+namespace Prefab
+{
+    public class Task4_BallForce : MonoBehaviour
+    {
+        Rigidbody rb;
+
+        void Start()
+        {
+            rb = GetComponent<Rigidbody>();
+
+            rb.AddForce(
+                Vector3.up * 8f,
+                ForceMode.Impulse
+            );
+        }
+
+        void FixedUpdate()
+        {
+            if (transform.position.y < -2)
+            {
+                Debug.Log("Ball fell");
+            }
+        }
+    }
+}
+
+
+// задача 5
+
+using UnityEngine;
+
+namespace Prefab
+{
+    public class Task5_CoinFall : MonoBehaviour
+    {
+        void FixedUpdate()
+        {
+            if (transform.position.y < -2)
+            {
+                Debug.Log(gameObject.name);
+                Destroy(gameObject);
+            }
+        }
+    }
+}
+
+// задача 6 
+
+using UnityEngine;
+
+namespace Prefab
+{
+    public class Task6_SpawnFallDestroy : MonoBehaviour
+    {
+        public GameObject coinPrefab;
+        int spawnedCount = 8;
+        float timer = 0f;
+
+        void Start()
+        {
+            for (int i = 0; i < spawnedCount; i++)
+            {
+                Vector3 position = new Vector3(
+                    Random.Range(-4f, 4f),
+                    6f,
+                    Random.Range(-4f, 4f)
+                );
+
+                Instantiate(
+                    coinPrefab,
+                    position,
+                    Quaternion.identity
+                );
+            }
+        }
+
+        void Update()
+        {
+            timer += Time.deltaTime;
+
+            if (timer >= 1f)
+            {
+                int count = FindObjectsOfType<Task5_CoinFall>().Length;
+
+                Debug.Log("Coins on scene: " + count);
+
+                timer = 0f;
+            }
+        }
+    }
+}
