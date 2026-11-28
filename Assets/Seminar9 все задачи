@@ -1,0 +1,156 @@
+// задание 1
+using UnityEngine;
+
+namespace Objects
+{
+    public class Task1_FinishZone : MonoBehaviour
+    {
+        void OnTriggerEnter(Collider other)
+        {
+            if (gameObject.CompareTag("Finish"))
+            {
+                Debug.Log("Level complete!");
+                Destroy(other.gameObject);
+            }
+        }
+    }
+}
+
+//задание 2
+using UnityEngine;
+
+namespace Objects
+{
+    public class Task2_Trap : MonoBehaviour
+    {
+        void OnTriggerEnter(Collider other)
+        {
+            if (other.CompareTag("Player"))
+            {
+                Debug.Log("Trap!");
+                Destroy(other.gameObject);
+            }
+        }
+    }
+}
+
+//задание 3
+
+//1скрипт
+using UnityEngine;
+
+namespace Objects
+{
+    public class GameManager : MonoBehaviour
+    {
+        public static GameManager Instance;
+        public event System.Action<int> OnScoreChanged;
+        int score = 0;
+
+        void Awake()
+        {
+            Instance = this;
+        }
+
+        public void AddScore(int v)
+        {
+            score += v;
+            OnScoreChanged?.Invoke(score);
+        }
+    }
+}
+
+//2 скрипт
+using UnityEngine;
+
+namespace Objects
+{
+    public class Task3_BonusTrigger : MonoBehaviour
+    {
+        void OnTriggerEnter(Collider other)
+        {
+            if (other.CompareTag("Player"))
+            {
+                GameManager.Instance.AddScore(1);
+                Destroy(gameObject);
+            }
+        }
+    }
+}
+
+//3скрипт
+using UnityEngine;
+
+namespace Objects
+{
+    public class Task3_HUD : MonoBehaviour
+    {
+        void Start()
+        {
+            GameManager.Instance.OnScoreChanged += UpdateScore;
+        }
+
+        void OnDestroy()
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.OnScoreChanged -= UpdateScore;
+            }
+        }
+
+        void UpdateScore(int score)
+        {
+            Debug.Log("Score: " + score);
+        }
+    }
+}
+
+//задание 4
+using UnityEngine;
+using System.Collections;
+
+namespace Objects
+{
+    public class Task4_Spawner : MonoBehaviour
+    {
+        public GameObject bonusPrefab;
+        Coroutine spawnCoroutine;
+
+        void Start()
+        {
+            spawnCoroutine = StartCoroutine(SpawnWave());
+            StartCoroutine(StopAfter());
+        }
+
+        IEnumerator SpawnWave()
+        {
+            while (true)
+            {
+                Vector3 position = new Vector3(
+                    Random.Range(-5f, 5f),
+                    1f,
+                    Random.Range(-5f, 5f)
+                );
+
+                Instantiate(
+                    bonusPrefab,
+                    position,
+                    Quaternion.identity
+                );
+
+                Debug.Log("Bonus spawned");
+
+                yield return new WaitForSeconds(2f);
+            }
+        }
+
+        IEnumerator StopAfter()
+        {
+            yield return new WaitForSeconds(10f);
+
+            StopCoroutine(spawnCoroutine);
+
+            Debug.Log("Spawning stopped");
+        }
+    }
+}
